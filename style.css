@@ -2,6 +2,7 @@
 :focus-visible {
     outline: 5px solid white;
 }
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -24,13 +25,21 @@ body {
 }
 
 /* Standardize some settings across browsers in case some have weird defaults */
-html, body, header, nav, section, main, footer {
+html,
+body,
+header,
+nav,
+section,
+main,
+footer {
     margin: 0;
     padding: 0;
 }
 
 /* Ensure the main content of the page is slightly away from the edge of the browser window */
-header, main, footer {
+header,
+main,
+footer {
     padding: 1.25rem;
 }
 
@@ -41,6 +50,7 @@ header {
     margin: 0;
     width: 100%;
 }
+
 /* Set font details */
 h1 {
     margin: 0;
@@ -79,8 +89,9 @@ nav a {
     text-align: center;
     text-decoration: none;
 }
+
 /* Anchor surrounds a block element to give a lot of clickable space */
-nav a > div {
+nav a>div {
     padding: 1em;
 }
 
@@ -101,7 +112,7 @@ footer {
     background-color: #80FFFF;
 }
 
-.header > * {
+.header>* {
     display: table-cell;
 }
 
@@ -132,12 +143,15 @@ nav .nav-toggle {
     color: black;
     background-color: #80FFFF;
 }
+
 /* Keyboard control accessibility indicator */
-nav #nav-toggle:focus-visible ~ .nav-toggle::after {
+nav #nav-toggle:focus-visible~.nav-toggle::after {
     outline: 5px solid red;
 }
+
 nav .nav-toggle::after {
-    content: "\2630"; /* hamburger symbol */
+    content: "\2630";
+    /* hamburger symbol */
     color: #FFFFFF;
     text-shadow: 1px 1px #000000, -1px 1px #000000, 1px -1px #000000, -1px -1px #000000;
     background-color: #004080;
@@ -148,13 +162,15 @@ nav .nav-toggle::after {
     min-width: 44px;
     text-align: center;
 }
+
 /* There should be a toggle button that toggles the menu visibility when clicked. */
 /* When checked, display the menu */
 /* Vertical nav when displayed */
 nav #nav-toggle:checked~ul {
     list-style-type: none;
     margin: 0;
-    margin-top: 1px; /* Include the header border as the top border */
+    margin-top: 1px;
+    /* Include the header border as the top border */
     padding: 0;
     display: flex;
     position: absolute;
@@ -163,6 +179,7 @@ nav #nav-toggle:checked~ul {
     flex-direction: column;
     justify-content: space-evenly;
 }
+
 nav #nav-toggle:checked~ul li {
     border: 1px solid black;
     border-right: 0;
@@ -170,42 +187,52 @@ nav #nav-toggle:checked~ul li {
     border-top: 0;
     background-color: #808080;
 }
+
 /* Keyboard controls accessibility indicator */
 nav #nav-toggle:checked~ul li a:focus-visible div {
     outline: 5px solid white;
     position: relative;
     z-index: 999;
 }
+
 nav #nav-toggle:checked~ul li:last-of-type a:focus-visible div {
     border-bottom-left-radius: 1rem;
 }
-nav #nav-toggle:checked~ul li:hover > a div {
+
+nav #nav-toggle:checked~ul li:hover>a div {
     /* 50% opacity hover */
     background-color: #00804080;
 }
+
 nav #nav-toggle:checked~ul li:last-of-type {
     border-bottom-left-radius: 1rem;
     border-bottom-width: 2px;
 }
-nav #nav-toggle:checked~ul li:not(:last-of-type):not(:first-of-type) > a {
+
+nav #nav-toggle:checked~ul li:not(:last-of-type):not(:first-of-type)>a {
     color: #80FFFF;
     text-shadow: 1px 1px #000000, -1px 1px #000000, 1px -1px #000000, -1px -1px #000000;
 }
-nav #nav-toggle:checked~ul li > a {
+
+nav #nav-toggle:checked~ul li>a {
     color: #000000;
     text-shadow: none;
 }
+
 /* Mobile nav toggle button styling */
 nav #nav-toggle:checked~.nav-toggle::after {
-    content: "\2716"; /* close (x) symbol */
+    content: "\2716";
+    /* close (x) symbol */
 }
 
 
-h1, nav .nav-toggle {
+h1,
+nav .nav-toggle {
     font-size: 3rem;
 }
 
-main, footer {
+main,
+footer {
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -216,7 +243,7 @@ main {
     padding: 0;
 }
 
-main > section {
+main>section {
     margin: 0;
     width: 100%;
     padding: 1.5em;
@@ -226,7 +253,24 @@ main > section {
     color: white;
 }
 
-h2 {
+.foundational {
+    background-color: #80FFFF;
+}
+
+.practical {
+    background-color: #FF80FF;
+}
+
+.bigpicture {
+    background-color: #00FF80;
+}
+
+.center-text {
+    text-align: center;
+}
+
+h2,
+h3 {
     margin: 0;
     margin-bottom: 1em;
     text-decoration: underline;
@@ -250,32 +294,39 @@ h2 {
     margin: 0em auto;
     margin-top: 1em;
 }
+
 #landing a:hover {
     background-color: #3080C0;
 }
 
 @media screen and (max-width: 975px) {
-    h1, nav .nav-toggle {
+
+    h1,
+    nav .nav-toggle {
         font-size: 5vw;
     }
-    main > section {
+
+    main>section {
         font-size: 1.65vw;
     }
 }
+
 @media screen and (max-width: 700px) {
     main {
         padding: 0;
     }
-    main > section {
+
+    main>section {
         font-size: 4.5vw;
         max-width: 100%;
         padding: 1.5rem 0.5em;
     }
+
     .header {
         display: block;
     }
 
-    .header > * {
+    .header>* {
         display: block;
     }
 
@@ -303,9 +354,11 @@ h2 {
     nav #nav-toggle:checked~ul {
         width: 100%;
     }
+
     nav #nav-toggle:checked~ul li {
         border-left-width: 0;
     }
+
     nav #nav-toggle:checked~ul li:last-of-type {
         border-bottom-left-radius: 0;
     }

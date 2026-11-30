@@ -1,0 +1,53 @@
+#lessons {
+    background-color: #004080;
+}
+
+#lessons h2 {
+    margin-bottom: 0;
+}
+
+#lessons h3 {
+    text-decoration: none;
+}
+
+#lessons {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#lessons .lesson {
+    padding: 1em;
+    padding-top: 1rem;
+    margin: 0.5em;
+    width: 50%;
+    height: 100%;
+    border-radius: 1rem;
+    border: 1px solid black;
+    color: #000000;
+}
+
+#lessons .lesson:hover {
+    border: 1px solid white;
+}
+
+#lessons .lesson h3,
+#lessons .lesson p {
+    margin: 0;
+}
+
+#lessons .lesson h3,
+#lessons .lesson p {
+    margin-bottom: 1rem;
+}
+
+#lessons .lesson>div {
+    text-align: center;
+    display: block;
+}
+
+@media screen and (max-width: 700px) {
+    #lessons .lesson {
+        width: 85%;
+    }
+}

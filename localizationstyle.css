@@ -4,7 +4,7 @@
 
 #language-select {
     font-family: Consolas, 'Courier New', Courier, monospace;
-    width: 15rem;
+    width: 17rem;
     padding: 0rem;
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
@@ -57,4 +57,8 @@ body:has(#language-select > option[value="ja"]:checked) *[lang="ja"] {
         padding: 0;
         padding-bottom: 1.25rem;
     }
+}
+
+main p[lang="ja"] {
+    text-indent: 1em;
 }
