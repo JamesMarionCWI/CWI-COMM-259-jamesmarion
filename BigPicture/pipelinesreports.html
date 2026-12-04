@@ -1,1 +1,281 @@
-todo... come back later
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn programming fundamentals through small programs that solve everyday problems.">
+    <title>Programming For Asks - Pipelines and Reports</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/generallessonstyle.css">
+    <link rel="stylesheet" href="pipelinesreports.css">
+    <link rel="stylesheet" href="/localizationstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <header>
+            <h1 lang="en">Programming For Asks</h1>
+            <h1 lang="ja">依頼に応えるプログラミング</h1>
+        </header>
+        <div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+            </select>
+            <label for="language-select">
+                <span lang="en" class="visually-hidden">Toggle language</span>
+                <span lang="ja" class="visually-hidden">言語切替</span>
+            </label>
+        </div>
+        <nav>
+            <input type="checkbox" name="nav-toggle" id="nav-toggle" />
+            <label for="nav-toggle" class="nav-toggle">
+                <span lang="en" class="visually-hidden">Toggle navigation</span>
+                <span lang="ja" class="visually-hidden">ナビゲーション切替</span>
+            </label>
+            <ul>
+                <li>
+                    <a href="/index.html">
+                        <div>
+                            <span lang="en">Home</span>
+                            <span lang="ja">ホーム</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/foundational.html">
+                        <div>
+                            <span lang="en">The Foundations</span>
+                            <span lang="ja">基礎編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/practical.html">
+                        <div>
+                            <span lang="en">In Practice</span>
+                            <span lang="ja">実践編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/bigpicture.html">
+                        <div>
+                            <span lang="en">The Big Picture</span>
+                            <span lang="ja">全体像</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                        <div>
+                            <span lang="en">About Me</span>
+                            <span lang="ja">自己紹介</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <section id="landing">
+            <h2 lang="en">Connecting the Steps</h2>
+            <h2 lang="ja">処理の流れをつなぐ</h2>
+            <div class="content horizontal-flex">
+                <picture>
+                    <source media="(max-width: 1500px)" srcset="/Images/DocumentProcessingPipeline-768w.webp"
+                        type="image/webp">
+                    <source srcset="/Images/DocumentProcessingPipeline-1048w.webp" type="image/webp">
+                    <img lang="en" src="/Images/DocumentProcessingPipeline.png"
+                        alt="Business documents moving through several connected data processing stages" />
+                    <img lang="ja" src="/Images/DocumentProcessingPipeline.png" alt="複数のデータ処理段階を順番に通過するビジネス書類" />
+                </picture>
+                <div>
+                    <p lang="en">
+                        Many everyday tasks involve several steps that need to happen in a particular order. Information
+                        might need to be retrieved from a file, organized into a consistent format, checked for errors,
+                        and then saved somewhere else. Each of these operations serves a purpose, but performing them
+                        individually can become repetitive when the same process needs to happen regularly. Programming
+                        allows us to connect these operations into a larger process called a pipeline. Instead of
+                        manually completing each step, a program can pass information from one operation to the next.
+                        The results of one step become the input for another, allowing the entire process to run in a
+                        consistent and predictable way. Even a relatively small pipeline can save considerable time. A
+                        program might retrieve a collection of records, remove unnecessary information, organize the
+                        remaining entries, and prepare them for another task. By connecting these individual operations,
+                        we can automate work that would otherwise require someone to repeat the same steps manually.
+                    </p>
+                    <p lang="ja">
+                        日常のさまざまな作業には、決められた順序で進める必要のある複数の手順が含まれています。
+                        たとえば、ファイルから情報を取得し、統一された形式に整理し、エラーがないか確認してから、
+                        別の場所に保存するといった作業です。それぞれの処理には意味がありますが、
+                        同じ作業を定期的に行う場合、一つひとつ手作業で進めるのは繰り返しが多くなりがちです。
+                        プログラミングを使えば、こうした個々の処理をつなぎ合わせ、パイプラインと呼ばれる
+                        一連の処理を作ることができます。各手順を手作業で進める代わりに、
+                        プログラムが一つの処理から次の処理へと情報を渡していきます。
+                        ある処理の結果が次の処理の入力となるため、全体を一貫性のある予測可能な方法で実行できます。
+                        比較的小規模なパイプラインであっても、多くの時間を節約できます。
+                        たとえば、プログラムで複数の記録を取得し、不要な情報を取り除き、
+                        残ったデータを整理して、次の作業に利用できる状態にすることができます。
+                        こうして個々の処理をつなぐことで、これまで人が同じ手順を繰り返す必要のあった作業を自動化できます。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="coreidea">
+            <h2 lang="en">Creating Useful Reports</h2>
+            <h2 lang="ja">役立つレポートを作成する</h2>
+            <div class="content horizontal-flex">
+                <picture>
+                    <source media="(max-width: 1500px)" srcset="/Images/DataSourcesToDashboard-768w.webp"
+                        type="image/webp">
+                    <source srcset="/Images/DataSourcesToDashboard-1048w.webp" type="image/webp">
+                    <img lang="en" src="/Images/DataSourcesToDashboard.png"
+                        alt="Organized business data sheets contributing to a finished report" />
+                    <img lang="ja" src="/Images/DataSourcesToDashboard.png"
+                        alt="整理されたビジネスデータのシートから作成されたレポート" />
+                </picture>
+                <div>
+                    <p lang="en">
+                        Once information has passed through a process, its results can be presented in a way that makes
+                        them easier to understand and use. Reports provide a way to summarize important details,
+                        highlight changes, and bring relevant information together in one place. They help turn the
+                        results of a process into something that people can review and use when making decisions.
+                        Creating these reports manually can take time, especially when the same information needs to be
+                        gathered and formatted repeatedly. A program can automate much of this work by using the results
+                        of an established pipeline to generate reports whenever they're needed. For example, a business
+                        might produce a regular sales summary, an inventory report, or a list of customer records that
+                        need attention. The goal isn't necessarily to build a complicated reporting system. Sometimes a
+                        simple spreadsheet, text file, or formatted document is all that's needed. By automating the
+                        steps leading up to that result, we can spend less time preparing information and more time
+                        actually using it.
+                    </p>
+                    <p lang="ja">
+                        情報が一連の処理を経た後は、その結果を理解しやすく、利用しやすい形で提示できます。
+                        レポートは、重要な情報を要約したり、変化を示したり、関連する情報を一か所にまとめたりするためのものです。
+                        処理の結果を、人々が確認し、意思決定に役立てられる形にすることができます。
+                        こうしたレポートを手作業で作成するには時間がかかることがあります。
+                        特に、同じ情報を何度も集めて整理する必要がある場合はなおさらです。
+                        プログラムを使えば、既存のパイプラインで得られた結果を利用して、
+                        必要なときにレポートを生成する作業の多くを自動化できます。
+                        たとえば、定期的な売上の集計、在庫レポート、対応が必要な顧客情報の一覧などを作成できます。
+                        必ずしも複雑なレポートシステムを構築する必要はありません。
+                        場合によっては、シンプルなスプレッドシートやテキストファイル、
+                        書式を整えた文書だけで十分なこともあります。
+                        そこに至るまでの手順を自動化することで、情報の準備に費やす時間を減らし、
+                        その情報を実際に活用することに、より多くの時間を使えるようになります。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="lessons">
+            <h2 lang="en">Next Lessons</h2>
+            <h2 lang="ja">次のレッスン</h2>
+            <div class="cards">
+                <div class="card practical">
+                    <p lang="en" class="card-tag">Practical</p>
+                    <p lang="ja" class="card-tag">実践</p>
+                    <h3>
+                        <a href="/Practical/fileparsing.html">
+                            <span lang="en">File Parsing and Transformations</span>
+                            <span lang="ja">ファイルの解析と変換</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Files are an important part of everyday business operations. They can contain everything from
+                        spreadsheets and records to application logs. Learning how to read, parse, and transform these
+                        files makes it possible to extract useful information and automate repetitive tasks.
+                    </p>
+                    <p lang="ja">
+                        ファイルは日々のビジネス業務を支える重要な存在です。
+                        スプレッドシートや各種記録からアプリケーションのログまで、
+                        さまざまな情報が含まれています。
+                        ファイルの読み取り、解析、変換方法を学ぶことで、
+                        役立つ情報を取り出し、繰り返し行われる作業を自動化できるようになります。
+                    </p>
+                </div>
+                <div class="card foundational">
+                    <p lang="en" class="card-tag">Foundational</p>
+                    <p lang="ja" class="card-tag">基礎</p>
+                    <h3>
+                        <a href="/Foundational/datasources.html">
+                            <span lang="en">Data Sources</span>
+                            <span lang="ja">データソース</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Businesses store information in many different places, including files, databases, APIs, and
+                        shared drives. Understanding how programs access these data sources is an important step toward
+                        working with existing business information.
+                    </p>
+                    <p lang="ja">
+                        ビジネスの情報は、ファイルやデータベース、API、共有ドライブなど、
+                        さまざまな場所に保存されています。
+                        こうしたデータソースにプログラムからアクセスする方法を理解することは、
+                        既存のビジネス情報を扱ううえで重要な第一歩です。
+                    </p>
+                </div>
+            </div>
+            <a href="/bigpicture.html" class="bigpicture">
+                <span lang="en">Back to Big Picture</span>
+                <span lang="ja">全体像に戻る</span>
+            </a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy;2026 - James Marion</p>
+    </footer>
+    <script>
+        function changeLanguage(langValue) {
+            document.documentElement.lang = langValue
+            const metaDescriptions = {
+                en: "Learn programming fundamentals through small programs that solve everyday problems.",
+                ja: "日常の問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
+            }
+
+            document
+                .querySelector('meta[name="description"]')
+                .setAttribute("content", metaDescriptions[langValue])
+            switch (langValue) {
+                case "ja":
+                    document.title = "依頼に応えるプログラミング - データパイプラインとレポート"
+                    break;
+                case "en":
+                default:
+                    document.title = "Programming For Asks - Pipelines and Reports"
+                    break;
+            }
+        }
+
+        // Hook up the on change event to adjust things like page title and document language
+        const languageSelector = document.querySelector("#language-select")
+        languageSelector.addEventListener("change", (event) => {
+            changeLanguage(event.target.value)
+        })
+
+        // Set the current language based on the lang GET param upon page load
+        const urlParams = new URLSearchParams(window.location.search)
+        const requestedLanguage = urlParams.get("lang")
+        if (Array.from(languageSelector.options).some(option => option.value === requestedLanguage)) {
+            languageSelector.value = requestedLanguage
+        }
+        languageSelector.dispatchEvent(new Event("change"))
+
+        // Ensure all local links have the lang GET param set for internal page navigations
+        function getLocalizedUrl(url) {
+            const targetUrl = new URL(url, window.location.href)
+            targetUrl.searchParams.set("lang", languageSelector.value)
+            return targetUrl
+        }
+        document.querySelectorAll("a").forEach(link => {
+            if (link.hostname === window.location.hostname) {
+                link.addEventListener("click", () => {
+                    link.href = getLocalizedUrl(link.href)
+                })
+            }
+        })
+    </script>
+</body>
+
+</html>

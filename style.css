@@ -62,11 +62,12 @@ h1 {
     border-radius: 1rem;
     padding: 0.5rem;
     width: fit-content;
+    text-align: center;
 }
 
 
 /* Improve readability for blobs of text */
-p {
+ol, p {
     letter-spacing: 0.075em;
     line-height: 1.5;
 }
@@ -265,6 +266,16 @@ main>section {
     background-color: #00FF80;
 }
 
+#coreidea {
+    background-color: #008040;
+}
+    
+.content {
+    width: 65%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .center-text {
     text-align: center;
 }
@@ -281,7 +292,7 @@ h3 {
     background-color: #008080;
 }
 
-#landing a {
+#landing > a {
     display: block;
     text-decoration: none;
     padding: 1em;
@@ -295,23 +306,44 @@ h3 {
     margin-top: 1em;
 }
 
-#landing a:hover {
+#landing > a:hover {
     background-color: #3080C0;
 }
 
-@media screen and (max-width: 975px) {
+@media screen and (max-width: 1920px) {
+    .content {
+        width: 100%;
+    }
+}
 
+@media screen and (max-width: 1100px) {
     h1,
     nav .nav-toggle {
-        font-size: 5vw;
+        font-size: 3vw;
     }
 
+    .header header, nav .nav-toggle {
+        padding-top: 0.5em;
+        padding-bottom: 0.5em;
+    }
+}
+
+@media screen and (max-width: 975px) {
+    h1,
+    nav .nav-toggle {
+        font-size: 1.7vw;
+    }
     main>section {
         font-size: 1.65vw;
     }
 }
 
 @media screen and (max-width: 700px) {
+    h1,
+    nav .nav-toggle {
+        font-size: 6vw;
+    }
+
     main {
         padding: 0;
     }
@@ -339,6 +371,19 @@ h3 {
         box-sizing: content-box;
     }
 
+    .header header, nav .nav-toggle {
+        padding-top: 1.25em;
+        padding-bottom: 1.25em;
+    }
+
+    h1 {
+        width: 100%;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        text-align: center;
+    }
+
     .header nav .nav-toggle {
         display: flex;
         flex-direction: column;
@@ -348,7 +393,10 @@ h3 {
     }
 
     .header nav .nav-toggle::after {
-        width: 1em;
+        width: 100%;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
     }
 
     nav #nav-toggle:checked~ul {

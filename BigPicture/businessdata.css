@@ -1,0 +1,43 @@
+img {
+    width: 200px;
+}
+
+#landing, #coreidea {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.horizontal-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.horizontal-flex img {
+    margin-right: 1em;
+}
+
+@media screen and (max-width: 1920px) {
+    img {
+        width: 300px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    img {
+        width: 100%;
+    }
+
+    picture {
+        width: 75%;
+    }
+
+    .horizontal-flex {
+        flex-direction: column;
+    }
+
+    .horizontal-flex img {
+        margin-right: 0;
+    }
+}

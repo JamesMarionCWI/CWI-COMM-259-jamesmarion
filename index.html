@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A simple site showcasing my love for programming.">
+    <meta name="description" content="Learn programming fundamentals through small programs that solve everyday problems.">
     <title>Programming For Asks</title>
 
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/indexstyle.css">
+    <link rel="stylesheet" href="/generallessonstyle.css">
     <link rel="stylesheet" href="/localizationstyle.css">
 </head>
 
@@ -102,7 +103,7 @@
         <section id="coreidea">
             <h2 lang="en">The Core Idea</h2>
             <h2 lang="ja">核となる考え方</h2>
-            <div>
+            <div class="content">
                 <picture class="coreidea-image">
                     <img lang="en" src="/Images/ProcessingPipeline_en.png"
                         alt="Keep it simple - process inputs into outputs" />
@@ -122,10 +123,10 @@
                     <img src="/Images/ProcessingExample_ja.png" alt="適切に管理されていないデータも、プログラムひとつで整理できる" />
                 </picture>
                 <p lang="en">
-                    Programming doesn't have to start with building a massive application. Often times, there
+                    Programming doesn't have to start with building a massive application. Oftentimes, there
                     are many annoying tasks that can keep coming up in someone's daily workflow. These tasks can produce
                     the kinds of problems that can become small programming projects. Here, we call these small problems
-                    "Asks". By doing a small few hours of programming work, we can save someone many more dozens of
+                    "Asks". By spending a small few hours on a small programming project, we can save someone dozens of
                     hours of repetitive labor over the course of many weeks.
                 </p>
                 <p lang="en">
@@ -243,15 +244,15 @@
                         </a>
                     </h3>
                     <p lang="en">
-                        Data is everywhere in a business, and the creation of this data is a non-trivial task that is
-                        all too commonly done manually and repetitively. This lesson dives into what can be done to
-                        write programs for collecting data in a time-efficient manner.
+                        Businesses rely on information to keep track of their daily operations, but collecting and
+                        recording that information can involve a surprising amount of repetitive manual work. This
+                        lesson explores how programs can help automate the process.
                     </p>
                     <p lang="ja">
-                        ビジネスの現場には、あらゆるところにデータが存在します。
-                        しかし、そのデータを作成・収集する作業は決して単純ではなく、
-                        手作業で何度も繰り返されていることも少なくありません。
-                        このレッスンでは、プログラムを使ってデータを効率よく収集する方法について学びます。
+                        ビジネスでは、日々の業務を把握するために情報が欠かせません。
+                        しかし、その情報を収集・記録する作業には、
+                        驚くほど多くの反復的な手作業が伴うことがあります。
+                        このレッスンでは、プログラムを使ってそうした作業を自動化する方法を紹介します。
                     </p>
                 </div>
                 <div class="card bigpicture">
@@ -265,7 +266,7 @@
                     </h3>
                     <p lang="en">
                         Businesses live and thrive on data. The more of it the business can make sense of, the smoother
-                        that it can operate. What kind of data is useful for an organization? How can time be saved when
+                        it can operate. What kind of data is useful for an organization? How can time be saved when
                         this data is collected and analyzed?
                     </p>
                     <p lang="ja">
@@ -287,17 +288,16 @@
                         </a>
                     </h3>
                     <p lang="en">
-                        Files are very often the hidden backbone of a lot of business operations. They're used
-                        everywhere, transferred anywhere, and very often they can end up completely incompatible with a
-                        lot of the systems that a business has as technology evolves. Let's produce something useful out
-                        of these files.
+                        Files are an important part of everyday business operations. They can contain everything from
+                        spreadsheets and records to application logs. Learning how to read, parse, and transform these
+                        files makes it possible to extract useful information and automate repetitive tasks.
                     </p>
                     <p lang="ja">
-                        ファイルは、多くのビジネス業務を支える重要な存在です。
-                        あらゆる場面で利用され、さまざまな場所へ受け渡されます。
-                        しかし、技術の進化に伴い、ファイルの形式が変わることで、
-                        既存のシステムでは扱えなくなってしまうこともあります。
-                        こうしたファイルから、役立つ情報を取り出してみましょう。
+                        ファイルは日々のビジネス業務を支える重要な存在です。
+                        スプレッドシートや各種記録からアプリケーションのログまで、
+                        さまざまな情報が含まれています。
+                        ファイルの読み取り、解析、変換方法を学ぶことで、
+                        役立つ情報を取り出し、繰り返し行われる作業を自動化できるようになります。
                     </p>
                 </div>
                 <div class="card foundational">
@@ -310,17 +310,15 @@
                         </a>
                     </h3>
                     <p lang="en">
-                        Businesses need some manner to share data with each sector in the business. Whether it be files
-                        or databases, API endpoints or shared drives, or some other combination of storage and
-                        transport, knowing how to work programmatically with your data sources can be critical for
-                        learning how to develop applications for these scenarios.
+                        Businesses store information in many different places, including files, databases, APIs, and
+                        shared drives. Understanding how programs access these data sources is an important step toward
+                        working with existing business information.
                     </p>
                     <p lang="ja">
-                        ビジネスでは、組織内のさまざまな部門でデータを共有する必要があります。
-                        ファイルやデータベース、APIのエンドポイントや共有ドライブなど、
-                        データの保存や受け渡しにはさまざまな方法があります。
-                        こうしたデータソースをプログラムから扱う方法を知ることは、
-                        実際の業務に対応するアプリケーションを開発するうえで重要な基礎となります。
+                        ビジネスの情報は、ファイルやデータベース、API、共有ドライブなど、
+                        さまざまな場所に保存されています。
+                        こうしたデータソースにプログラムからアクセスする方法を理解することは、
+                        既存のビジネス情報を扱ううえで重要な第一歩です。
                     </p>
                 </div>
                 <div class="card bigpicture">
@@ -335,7 +333,7 @@
                     <p lang="en">
                         The way an organization moves data from one location to another can often say a lot about what
                         processes they have yet to improve, especially if labor is involved in the task. How many hours
-                        is involved in transferring data? How about cleaning and normalizing it? Does building the
+                        are involved in transferring data? How about cleaning and normalizing it? Does building the
                         report or analyzing the data take unreasonably long?
                     </p>
                     <p lang="ja">
@@ -357,8 +355,8 @@
         function changeLanguage(langValue) {
             document.documentElement.lang = langValue
             const metaDescriptions = {
-                en: "A simple site showcasing my love for programming.",
-                ja: "日常の仕事にある問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
+                en: "Learn programming fundamentals through small programs that solve everyday problems.",
+                ja: "日常の問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
             }
 
             document

@@ -1,0 +1,42 @@
+#landing, #coreidea {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#landing a {
+    color: white;
+}
+
+#concepts {
+    width: 100%;
+    border-collapse: collapse;
+    display: table;
+}
+
+#concepts > div {
+    display: table-row;
+}
+
+#concepts > div > div {
+    display: table-cell;
+}
+
+#concepts > div > div {
+    padding: 0;
+    border: 1px solid black;
+    text-align: center;
+    vertical-align: middle;
+}
+
+#concepts > div > div:has(input) {
+    padding: 1em;
+}
+
+#concepts > div > div > label {
+    padding: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+    text-align: left;
+}

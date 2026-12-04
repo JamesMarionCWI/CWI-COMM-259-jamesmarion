@@ -1,1 +1,446 @@
-todo... come back later
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn programming fundamentals through small programs that solve everyday problems.">
+    <title>Programming For Asks - Data Entry Forms</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/generallessonstyle.css">
+    <link rel="stylesheet" href="dataentryforms.css">
+    <link rel="stylesheet" href="/localizationstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <header>
+            <h1 lang="en">Programming For Asks</h1>
+            <h1 lang="ja">依頼に応えるプログラミング</h1>
+        </header>
+        <div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+            </select>
+            <label for="language-select">
+                <span lang="en" class="visually-hidden">Toggle language</span>
+                <span lang="ja" class="visually-hidden">言語切替</span>
+            </label>
+        </div>
+        <nav>
+            <input type="checkbox" name="nav-toggle" id="nav-toggle" />
+            <label for="nav-toggle" class="nav-toggle">
+                <span lang="en" class="visually-hidden">Toggle navigation</span>
+                <span lang="ja" class="visually-hidden">ナビゲーション切替</span>
+            </label>
+            <ul>
+                <li>
+                    <a href="/index.html">
+                        <div>
+                            <span lang="en">Home</span>
+                            <span lang="ja">ホーム</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/foundational.html">
+                        <div>
+                            <span lang="en">The Foundations</span>
+                            <span lang="ja">基礎編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/practical.html">
+                        <div>
+                            <span lang="en">In Practice</span>
+                            <span lang="ja">実践編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/bigpicture.html">
+                        <div>
+                            <span lang="en">The Big Picture</span>
+                            <span lang="ja">全体像</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                        <div>
+                            <span lang="en">About Me</span>
+                            <span lang="ja">自己紹介</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <section id="landing">
+            <h2 lang="en">Understanding Data Entry</h2>
+            <h2 lang="ja">データ入力を理解する</h2>
+            <div class="content">
+                <div>
+                    <h3 lang="en">Collecting Information</h3>
+                    <h3 lang="ja">情報を収集する</h3>
+                    <p lang="en">
+                        Programs often need information from people before they can perform a task. Whether someone is
+                        submitting a service request, registering an account, or entering a new inventory item, the
+                        information they provide becomes the input a program uses to accomplish its work. Collecting
+                        that information in a consistent way is an important part of building useful software. Not all
+                        information is the same, though. A person's name is made up of text, while an item's price or
+                        quantity is represented by a number. Dates, selections, and simple yes-or-no answers each have
+                        their own purpose, too. These differences matter because programs need to understand what kind
+                        of information they're receiving before they can work with it correctly. Data entry forms
+                        provide a familiar way to collect these different kinds of information. Text fields can accept
+                        names and descriptions, number fields can collect quantities, and date controls can help someone
+                        select a specific day. Checkboxes, dropdowns, and other selection controls allow people to
+                        choose from a set of available options. Each control is designed to make certain kinds of
+                        information easier to provide.
+                    </p>
+                    <p lang="ja">
+                        プログラムが何らかの処理を行うには、利用者から情報を受け取る必要がある場合が多くあります。
+                        サービスの依頼を送信したり、アカウントを登録したり、新しい在庫品目を入力したりする場合、
+                        利用者が提供する情報は、プログラムが処理を行うための入力となります。
+                        こうした情報を一貫した方法で収集することは、役立つソフトウェアを作るうえで重要な要素です。
+                        ただし、すべての情報が同じ種類というわけではありません。
+                        人の名前は文字列で表されますが、商品の価格や数量は数値で表されます。
+                        日付や選択肢、単純なはい・いいえの回答にも、それぞれ異なる役割があります。
+                        プログラムが情報を正しく扱うには、受け取った情報がどのような種類なのかを理解する必要があります。
+                        データ入力フォームは、こうしたさまざまな情報を収集するための一般的な方法です。
+                        テキスト入力欄では名前や説明を入力でき、数値入力欄では数量を入力できます。
+                        日付入力では特定の日付を選択でき、チェックボックスやドロップダウンなどの選択式コントロールでは、
+                        用意された選択肢から回答を選ぶことができます。
+                        それぞれの入力方法は、特定の種類の情報を簡単に提供できるように設計されています。
+                    </p>
+                    <h3 lang="en">Validation and Constraints</h3>
+                    <h3 lang="ja">検証と制約</h3>
+                    <p lang="en">
+                        Accepting information from someone doesn't necessarily mean that information is complete or
+                        correct. A person might leave an important field empty, enter a negative quantity, or provide an
+                        email address that doesn't follow the expected format. If a program accepts every submission
+                        without checking it, these mistakes can cause problems later when the information is used.
+                        Validation is the process of checking whether submitted information meets the requirements of a
+                        program. Those requirements are often defined through constraints: rules that describe what
+                        information is acceptable. A required field must contain a value, a quantity might need to be
+                        greater than zero, and a selection might be limited to a predefined list of options. These
+                        checks help ensure that information follows the structure the program expects. Some validation
+                        can happen directly through the form itself. HTML provides built-in features such as required
+                        fields, minimum and maximum values, and input types that help restrict what someone can submit.
+                        Programs can also perform additional checks after receiving the information. This is useful when
+                        requirements are more specific or depend on other information that was submitted. When
+                        information is missing or invalid, a program should respond in a way that helps the person
+                        correct the problem. Rather than silently discarding a submission or accepting information that
+                        cannot be used, it can identify the fields that need attention and explain what needs to change.
+                        Clear feedback makes forms easier to use while helping prevent incorrect information from
+                        entering the system.
+                    </p>
+                    <p lang="ja">
+                        利用者から情報を受け取ったからといって、その情報が必ずしも完全または正確であるとは限りません。
+                        重要な入力欄が空のまま送信されたり、負の数量が入力されたり、
+                        期待される形式に合わないメールアドレスが提供されたりすることがあります。
+                        プログラムがすべての入力を確認せずに受け入れてしまうと、
+                        その情報を後で利用する際に問題が発生する可能性があります。
+                        バリデーションとは、送信された情報がプログラムの要求を満たしているかどうかを確認する処理です。
+                        こうした要求は、多くの場合、制約によって定義されます。
+                        制約とは、どのような情報が受け入れ可能なのかを定めるルールです。
+                        必須項目には値が入力されていなければならず、
+                        数量はゼロより大きい必要があるかもしれません。
+                        また、選択肢はあらかじめ定められた項目に限定される場合もあります。
+                        こうした確認によって、情報がプログラムの想定する構造に沿っていることを保証しやすくなります。
+                        バリデーションの一部は、フォーム自体でも実行できます。
+                        HTMLには、必須項目、最小値や最大値、入力できる内容を制限する入力型など、
+                        標準で利用できる機能が用意されています。
+                        さらに、情報を受け取った後にプログラム側で追加の確認を行うこともできます。
+                        これは、より具体的な条件がある場合や、ほかの入力情報に応じて条件が変わる場合に役立ちます。
+                        情報が不足していたり無効だったりする場合、プログラムは利用者が問題を修正できるように対応するべきです。
+                        入力を何も知らせずに破棄したり、利用できない情報をそのまま受け入れたりするのではなく、
+                        修正が必要な項目を示し、何を変更すればよいのかを説明できます。
+                        分かりやすいフィードバックはフォームを使いやすくするだけでなく、
+                        不正確な情報がシステムに取り込まれることを防ぐのにも役立ちます。
+                    </p>
+                    <p lang="en">
+                        For more information on the subject of data validation, please consider visiting <a
+                            href="https://www.ibm.com/think/topics/data-validation" target="_blank">IBM</a>.
+                    </p>
+                    <p lang="ja">
+                        データバリデーションについてさらに詳しく知りたい場合は、<a href="https://www.ibm.com/think/topics/data-validation"
+                            target="_blank">IBM</a>の解説も参考にしてください。
+                    </p>
+                    <h3 lang="en">Using the Information</h3>
+                    <h3 lang="ja">情報を活用する</h3>
+                    <p lang="en">
+                        Once information has been collected and validated, a program can begin using it to accomplish
+                        its intended task. A service request might be saved as a new record, an inventory form might
+                        update the quantity of an item, or a registration form might create a new customer profile. The
+                        information itself is only one part of the process; what happens after submission is just as
+                        important. Programs often need to convert submitted information into a consistent structure
+                        before it can be stored or passed along to another process. For example, several fields from a
+                        form might be combined into a single record, with each value occupying a predictable position.
+                        That record could then be saved in a database, written to a file, or sent to another system. The
+                        goal is to collect information in a way that makes it useful beyond the form itself. Choosing
+                        appropriate data types, applying validation rules, and organizing submitted values all help make
+                        that possible. These are foundational steps in building programs that can reliably work with
+                        information provided by other people.
+                    </p>
+                    <p lang="ja">
+                        情報の収集と検証が完了すると、プログラムは本来の目的を達成するために、
+                        その情報を利用できるようになります。
+                        サービスの依頼であれば新しい記録として保存でき、
+                        在庫入力フォームであれば商品の数量を更新できるかもしれません。
+                        また、登録フォームであれば新しい顧客プロフィールを作成できます。
+                        情報そのものを集めることは処理の一部にすぎず、送信後に何が行われるかも同じくらい重要です。
+                        プログラムでは、情報を保存したり別の処理に渡したりする前に、
+                        受け取った情報を一貫した構造に変換する必要がある場合もあります。
+                        たとえば、フォームの複数の入力項目を一つのレコードにまとめ、
+                        それぞれの値を決められた位置に配置することができます。
+                        そのレコードは、データベースに保存したり、ファイルに書き込んだり、
+                        別のシステムに送信したりできます。
+                        大切なのは、フォームへの入力だけで終わらず、その後も役立てられる形で情報を収集することです。
+                        適切なデータ型の選択、バリデーションルールの適用、入力された値の整理は、
+                        その実現に役立ちます。
+                        これらは、ほかの人から提供された情報を確実に扱えるプログラムを作るための基本的な要素です。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="coreidea">
+            <h2 lang="en">Putting It Into Practice</h2>
+            <h2 lang="ja">実践してみよう</h2>
+            <div class="content">
+                <div>
+                    <p lang="en">
+                        Data entry forms provide a consistent way for people to submit information to a program. Instead
+                        of relying on someone to manually organize records or remember which details need to be
+                        collected, a form can guide them through the process. This makes information easier to collect,
+                        reduces inconsistencies, and helps ensure that the program receives the details it needs. A
+                        useful data entry utility doesn't necessarily need to be complicated. Imagine creating a small
+                        program for a business that collects customer information or creates configuration files. The
+                        program could prompt someone for the necessary details, check that the submitted information
+                        meets its requirements, and prepare the results for storage or further processing. Even a
+                        relatively simple utility can save time and make repetitive tasks more reliable.
+                    </p>
+                    <p lang="ja">
+                        データ入力フォームを使うと、利用者は一貫した方法でプログラムに情報を送信できます。
+                        記録を手作業で整理したり、収集する必要のある情報を覚えておいたりする代わりに、
+                        フォームが入力の手順を案内してくれます。
+                        これにより、情報を収集しやすくなり、入力内容のばらつきを減らし、
+                        プログラムが必要とする情報を確実に受け取りやすくなります。
+                        役立つデータ入力ツールを作るために、必ずしも複雑な仕組みは必要ありません。
+                        顧客情報を収集したり、設定ファイルを作成したりする小さなプログラムを、
+                        ビジネス向けに開発する場面を想像してみてください。
+                        プログラムが必要な情報を利用者に入力してもらい、
+                        送信された情報が要件を満たしているか確認したうえで、
+                        保存や後続の処理に利用できる形に整えることができます。
+                        比較的シンプルなツールであっても、時間を節約し、繰り返し行う作業の信頼性を高められます。
+                    </p>
+                    <p lang="en">
+                        Before beginning a project like this, it's worth considering the programming concepts
+                        involved. Collecting information is only one part of the process; a program must also understand
+                        the values it receives, determine whether they're acceptable, and decide what to do with them.
+                        The following concepts provide a useful foundation for building a data entry utility.
+                    </p>
+                    <p lang="ja">
+                        このようなプログラムを作り始める前に、必要となるプログラミングの概念について考えておくとよいでしょう。
+                        情報を収集することは処理の一部にすぎません。
+                        プログラムは受け取った値の意味を理解し、それが受け入れ可能かどうかを判断し、
+                        どのように扱うかを決める必要もあります。
+                        次に挙げる概念は、データ入力ツールを作るための重要な基礎となります。
+                    </p>
+                    <h3 lang="en">Concepts to Know</h3>
+                    <h3 lang="ja">必要なプログラミングの知識</h3>
+                    <div id="concepts">
+                        <div>
+                            <div><input type="checkbox" name="inputoutput" id="inputoutput" /></div>
+                            <div lang="en"><label for="inputoutput"><strong>Input and Output Operations</strong> —
+                                    Accepting information from a user and displaying results or feedback.</label></div>
+                            <div lang="ja"><label for="inputoutput"><strong>入出力操作</strong> —
+                                    利用者から情報を受け取り、結果やフィードバックを表示すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="datatypes" id="datatypes" /></div>
+                            <div lang="en"><label for="datatypes"><strong>Data Types</strong> — Understanding the
+                                    differences between strings, integers, decimal numbers, Boolean values, and other
+                                    common types.</label></div>
+                            <div lang="ja"><label for="datatypes"><strong>データ型</strong> —
+                                    文字列、整数、小数、真偽値など、一般的なデータ型の違いを理解すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="typeconversion" id="typeconversion" /></div>
+                            <div lang="en"><label for="typeconversion"><strong>Type Conversion and Parsing</strong> —
+                                    Converting input into the appropriate representation, such as parsing a string into
+                                    an integer.</label></div>
+                            <div lang="ja"><label for="typeconversion"><strong>型変換と解析</strong> —
+                                    文字列を整数に変換するなど、入力された値を適切な形式に変換すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="variables" id="variables" /></div>
+                            <div lang="en"><label for="variables"><strong>Variables and Data Storage</strong> — Keeping
+                                    submitted information available while the program processes it.</label></div>
+                            <div lang="ja"><label for="variables"><strong>変数とデータの保存</strong> —
+                                    プログラムが情報を処理している間、送信された情報を保持すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="conditionals" id="conditionals" /></div>
+                            <div lang="en"><label for="conditionals"><strong>Conditional Branching</strong> — Making
+                                    decisions based on whether submitted information meets specific
+                                    requirements.</label></div>
+                            <div lang="ja"><label for="conditionals"><strong>条件分岐</strong> —
+                                    入力された情報が特定の要件を満たしているかどうかに応じて処理を決定すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="logicaloperators" id="logicaloperators" /></div>
+                            <div lang="en"><label for="logicaloperators"><strong>Comparison and Logical
+                                        Operators</strong> — Checking values against constraints, such as minimums,
+                                    maximums, and required conditions.</label></div>
+                            <div lang="ja"><label for="logicaloperators"><strong>比較演算子と論理演算子</strong> —
+                                    最小値や最大値、必須条件などの制約に照らして値を確認すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="stringmanipulation" id="stringmanipulation" /></div>
+                            <div lang="en"><label for="stringmanipulation"><strong>String Operations</strong> —
+                                    Checking, trimming, and manipulating text entered by the user.</label></div>
+                            <div lang="ja"><label for="stringmanipulation"><strong>文字列操作</strong> —
+                                    利用者が入力したテキストを確認、整形、加工すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="functions" id="functions" /></div>
+                            <div lang="en"><label for="functions"><strong>Functions and Reusable Logic</strong> —
+                                    Organizing validation and processing into smaller operations that can be
+                                    reused.</label></div>
+                            <div lang="ja"><label for="functions"><strong>関数と再利用可能な処理</strong> —
+                                    バリデーションやデータ処理を、再利用できる小さな処理に整理すること。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="errorhandling" id="errorhandling" /></div>
+                            <div lang="en"><label for="errorhandling"><strong>Error Handling</strong> — Responding to
+                                    invalid input, failed conversions, and incomplete submissions without unexpectedly
+                                    terminating the program.</label></div>
+                            <div lang="ja"><label for="errorhandling"><strong>エラー処理</strong> —
+                                    無効な入力、変換の失敗、不完全な送信に対応し、プログラムが予期せず終了するのを防ぐこと。</label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="dataformatting" id="dataformatting" /></div>
+                            <div lang="en"><label for="dataformatting"><strong>Data Formatting</strong> — Organizing
+                                    validated information into a consistent structure, such as a CSV record.</label>
+                            </div>
+                            <div lang="ja"><label for="dataformatting"><strong>データの整形</strong> —
+                                    検証済みの情報を、CSVレコードなどの一貫した構造に整理すること。</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="lessons">
+            <h2 lang="en">Next Lessons</h2>
+            <h2 lang="ja">次のレッスン</h2>
+            <div class="cards">
+                <div class="card foundational">
+                    <p lang="en" class="card-tag">Foundational</p>
+                    <p lang="ja" class="card-tag">基礎</p>
+                    <h3>
+                        <a href="/Foundational/datacollection.html">
+                            <span lang="en">Data Collection</span>
+                            <span lang="ja">データ収集</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Businesses rely on information to keep track of their daily operations, but collecting and
+                        recording that information can involve a surprising amount of repetitive manual work. This
+                        lesson explores how programs can help automate the process.
+                    </p>
+                    <p lang="ja">
+                        ビジネスでは、日々の業務を把握するために情報が欠かせません。
+                        しかし、その情報を収集・記録する作業には、
+                        驚くほど多くの反復的な手作業が伴うことがあります。
+                        このレッスンでは、プログラムを使ってそうした作業を自動化する方法を紹介します。
+                    </p>
+                </div>
+                <div class="card bigpicture">
+                    <p lang="en" class="card-tag">Big Picture</p>
+                    <p lang="ja" class="card-tag">全体像</p>
+                    <h3>
+                        <a href="/BigPicture/businessdata.html">
+                            <span lang="en">Business Data</span>
+                            <span lang="ja">ビジネスデータ</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Businesses live and thrive on data. The more of it the business can make sense of, the smoother
+                        it can operate. What kind of data is useful for an organization? How can time be saved when
+                        this data is collected and analyzed?
+                    </p>
+                    <p lang="ja">
+                        ビジネスの成長と運営には、データが欠かせません。
+                        組織がデータを適切に理解し活用できるほど、業務も円滑に進められます。
+                        組織にとって役立つデータとは、どのようなものでしょうか？
+                        また、データの収集や分析にかかる時間を、どのように削減できるでしょうか？
+                    </p>
+                </div>
+            </div>
+            <a href="/practical.html" class="practical">
+                <span lang="en">Back to Practical</span>
+                <span lang="ja">実践編に戻る</span>
+            </a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy;2026 - James Marion</p>
+    </footer>
+    <script>
+        function changeLanguage(langValue) {
+            document.documentElement.lang = langValue
+            const metaDescriptions = {
+                en: "Learn programming fundamentals through small programs that solve everyday problems.",
+                ja: "日常の問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
+            }
+
+            document
+                .querySelector('meta[name="description"]')
+                .setAttribute("content", metaDescriptions[langValue])
+            switch (langValue) {
+                case "ja":
+                    document.title = "依頼に応えるプログラミング - データ入力フォーム"
+                    break;
+                case "en":
+                default:
+                    document.title = "Programming For Asks - Data Entry Forms"
+                    break;
+            }
+        }
+
+        // Hook up the on change event to adjust things like page title and document language
+        const languageSelector = document.querySelector("#language-select")
+        languageSelector.addEventListener("change", (event) => {
+            changeLanguage(event.target.value)
+        })
+
+        // Set the current language based on the lang GET param upon page load
+        const urlParams = new URLSearchParams(window.location.search)
+        const requestedLanguage = urlParams.get("lang")
+        if (Array.from(languageSelector.options).some(option => option.value === requestedLanguage)) {
+            languageSelector.value = requestedLanguage
+        }
+        languageSelector.dispatchEvent(new Event("change"))
+
+        // Ensure all local links have the lang GET param set for internal page navigations
+        function getLocalizedUrl(url) {
+            const targetUrl = new URL(url, window.location.href)
+            targetUrl.searchParams.set("lang", languageSelector.value)
+            return targetUrl
+        }
+        document.querySelectorAll("a").forEach(link => {
+            if (link.hostname === window.location.hostname) {
+                link.addEventListener("click", () => {
+                    link.href = getLocalizedUrl(link.href)
+                })
+            }
+        })
+    </script>
+</body>
+
+</html>

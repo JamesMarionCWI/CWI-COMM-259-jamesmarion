@@ -1,1 +1,425 @@
-todo... come back later
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn programming fundamentals through small programs that solve everyday problems.">
+    <title>Programming For Asks - File Parsing and Transformations</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/generallessonstyle.css">
+    <link rel="stylesheet" href="fileparsing.css">
+    <link rel="stylesheet" href="/localizationstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <header>
+            <h1 lang="en">Programming For Asks</h1>
+            <h1 lang="ja">依頼に応えるプログラミング</h1>
+        </header>
+        <div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+            </select>
+            <label for="language-select">
+                <span lang="en" class="visually-hidden">Toggle language</span>
+                <span lang="ja" class="visually-hidden">言語切替</span>
+            </label>
+        </div>
+        <nav>
+            <input type="checkbox" name="nav-toggle" id="nav-toggle" />
+            <label for="nav-toggle" class="nav-toggle">
+                <span lang="en" class="visually-hidden">Toggle navigation</span>
+                <span lang="ja" class="visually-hidden">ナビゲーション切替</span>
+            </label>
+            <ul>
+                <li>
+                    <a href="/index.html">
+                        <div>
+                            <span lang="en">Home</span>
+                            <span lang="ja">ホーム</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/foundational.html">
+                        <div>
+                            <span lang="en">The Foundations</span>
+                            <span lang="ja">基礎編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/practical.html">
+                        <div>
+                            <span lang="en">In Practice</span>
+                            <span lang="ja">実践編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/bigpicture.html">
+                        <div>
+                            <span lang="en">The Big Picture</span>
+                            <span lang="ja">全体像</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                        <div>
+                            <span lang="en">About Me</span>
+                            <span lang="ja">自己紹介</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <section id="landing">
+            <h2 lang="en">Understanding File Parsing and Transformations</h2>
+            <h2 lang="ja">ファイルの解析と変換を理解する</h2>
+            <div class="content">
+                <div>
+                    <h3 lang="en">Working with Files</h3>
+                    <h3 lang="ja">ファイルを扱う</h3>
+                    <p lang="en">
+                        Businesses exchange information through CSV files, plain-text files, spreadsheets, and many
+                        other formats. One particularly important example is the log file. Applications, servers, and
+                        other systems continuously generate logs containing information about their activity, errors,
+                        and events. These files can become valuable sources of information when someone needs to
+                        investigate problems or understand what's happening across an organization.
+                    </p>
+                    <p lang="ja">
+                        ビジネスでは、CSVファイル、プレーンテキストファイル、スプレッドシートなど、
+                        さまざまな形式で情報がやり取りされています。
+                        特に重要なものの一つがログファイルです。
+                        アプリケーション、サーバー、その他のシステムは、
+                        自身の動作状況、エラー、イベントなどの情報を含むログを継続的に生成します。
+                        こうしたファイルは、問題を調査したり、組織全体で何が起きているのかを把握したりする際に、
+                        貴重な情報源となります。
+                    </p>
+                    <h3 lang="en">Parsing Information</h3>
+                    <h3 lang="ja">情報を解析する</h3>
+                    <p lang="en">
+                        A program needs to read a file's contents and interpret its structure. This might involve
+                        identifying rows and columns, separating values, recognizing individual records, or extracting
+                        information from log entries. Different systems don't always organize or represent information
+                        in the same way, so a program needs to understand the format it's working with.
+                    </p>
+                    <p lang="ja">
+                        プログラムは、ファイルの内容を読み取り、その構造を解釈する必要があります。
+                        これには、行や列の識別、値の分割、個々のレコードの認識、
+                        ログの記録からの情報抽出などが含まれます。
+                        システムによって情報の整理方法や表現方法は異なるため、
+                        プログラムは処理対象となるファイルの形式を理解する必要があります。
+                    </p>
+                    <h3 lang="en">Transforming Data</h3>
+                    <h3 lang="ja">データを変換する</h3>
+                    <p lang="en">
+                        Once information has been parsed, a program can clean it up, convert values, remove unnecessary
+                        fields, reorganize records, or reshape it into a format another system can use. This is
+                        especially useful when information comes from multiple sources that don't share a consistent
+                        format.
+                    </p>
+                    <p lang="ja">
+                        情報の解析が完了すると、プログラムはデータを整理したり、値を変換したり、
+                        不要な項目を取り除いたり、レコードを並べ替えたり、
+                        別のシステムで利用できる形式に変換したりできます。
+                        これは、統一された形式を使用していない複数の情報源からデータを扱う場合に特に役立ちます。
+                    </p>
+                    <h3 lang="en">Processing Large Files</h3>
+                    <h3 lang="ja">大容量ファイルを処理する</h3>
+                    <p lang="en">
+                        Not every file can reasonably be loaded into memory all at once. Business data can grow to
+                        enormous sizes, and even a single log file might contain several gigabytes of information.
+                        Instead of reading the entire file into memory, programs can use streaming reads to process
+                        information gradually, such as one line or a small block at a time. This allows programs to work
+                        with files that are much larger than the amount of memory available to them. Performance matters
+                        just as much as correctness. A program that produces the right result but consumes all available
+                        system resources isn't a useful solution. Efficient file processing helps ensure that a program
+                        can actually run in the environment where it's needed.
+                    </p>
+                    <p lang="ja">
+                        すべてのファイルを一度にメモリへ読み込めるとは限りません。
+                        ビジネスデータは非常に大きくなることがあり、
+                        一つのログファイルだけで数ギガバイトに達する場合もあります。
+                        ファイル全体を一度に読み込む代わりに、
+                        ストリーミング読み込みを利用して、1行ずつ、または小さなブロック単位で
+                        情報を段階的に処理することができます。
+                        これにより、利用可能なメモリ容量を大きく超えるファイルも扱えるようになります。
+                        正確さと同じくらい、パフォーマンスも重要です。
+                        正しい結果を出せたとしても、システムのリソースをすべて消費してしまうプログラムは、
+                        役立つ解決策とはいえません。
+                        効率的なファイル処理は、実際にプログラムが必要とされる環境で
+                        正常に動作できるようにするために重要です。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="coreidea">
+            <h2 lang="en">Putting It Into Practice</h2>
+            <h2 lang="ja">実践してみよう</h2>
+            <div class="content">
+                <div>
+                    <p lang="en">
+                        Imagine a business needs to investigate application errors across hundreds or thousands of
+                        machines. Each machine produces log files containing information about its activity, but
+                        manually searching through all those files would take an enormous amount of time. Build a small
+                        utility that reads the files, identifies relevant entries, and produces a useful summary. The
+                        program should be able to handle files of varying sizes, extract the information that matters,
+                        and produce results without requiring the entire contents of every file to be loaded into
+                        memory.
+                    </p>
+                    <p lang="ja">
+                        ある企業が、数百台から数千台のマシンで発生しているアプリケーションのエラーを
+                        調査する必要があると想像してみてください。
+                        それぞれのマシンは動作状況に関する情報を含むログファイルを生成していますが、
+                        それらすべてのファイルを手作業で検索するには、膨大な時間がかかります。
+                        そこで、ファイルを読み込み、関連する記録を特定して、
+                        役立つ要約を作成する小さなツールを作ってみましょう。
+                        このプログラムは、さまざまなサイズのファイルを扱い、
+                        必要な情報を抽出しながら、ファイル全体を一度にメモリへ読み込むことなく
+                        結果を生成できる必要があります。
+                    </p>
+                    <h3 lang="en">Concepts to Know</h3>
+                    <h3 lang="ja">必要なプログラミングの知識</h3>
+                    <div id="concepts">
+                        <div>
+                            <div><input type="checkbox" name="inputoutput" id="inputoutput" /></div>
+                            <div lang="en"><label for="inputoutput">
+                                    <strong>File Input and Output</strong> — Reading information from files and writing
+                                    processed results.
+                                </label></div>
+                            <div lang="ja"><label for="inputoutput">
+                                    <strong>ファイルの入出力</strong> — ファイルから情報を読み込み、処理した結果を書き込むこと。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="fileformats" id="fileformats" /></div>
+                            <div lang="en"><label for="fileformats">
+                                    <strong>File Formats</strong> — Understanding how formats such as CSV and plain text
+                                    organize information.
+                                </label></div>
+                            <div lang="ja"><label for="fileformats">
+                                    <strong>ファイル形式</strong> — CSVやプレーンテキストなどの形式で、情報がどのように整理されているかを理解すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="stringmanipulation" id="stringmanipulation" /></div>
+                            <div lang="en"><label for="stringmanipulation">
+                                    <strong>String Operations</strong> — Splitting, trimming, and manipulating text.
+                                </label></div>
+                            <div lang="ja"><label for="stringmanipulation">
+                                    <strong>文字列操作</strong> — テキストを分割、トリミング、加工すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="collections" id="collections" /></div>
+                            <div lang="en"><label for="collections">
+                                    <strong>Collections and Data Structures</strong> — Organizing records and their
+                                    individual values.
+                                </label></div>
+                            <div lang="ja"><label for="collections">
+                                    <strong>コレクションとデータ構造</strong> — レコードと、それぞれに含まれる値を整理すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="looping" id="looping" /></div>
+                            <div lang="en"><label for="looping">
+                                    <strong>Loops and Iteration</strong> — Processing multiple rows, lines, or records.
+                                </label></div>
+                            <div lang="ja"><label for="looping">
+                                    <strong>ループと反復処理</strong> — 複数の行やレコードを順番に処理すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="datatypes" id="datatypes" /></div>
+                            <div lang="en"><label for="datatypes">
+                                    <strong>Data Types</strong> — Recognizing and working with different kinds of
+                                    values.
+                                </label></div>
+                            <div lang="ja"><label for="datatypes">
+                                    <strong>データ型</strong> — さまざまな種類の値を認識し、適切に扱うこと。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="typeconversion" id="typeconversion" /></div>
+                            <div lang="en"><label for="typeconversion">
+                                    <strong>Type Conversion and Parsing</strong> — Converting text into numbers, dates,
+                                    and other appropriate types.
+                                </label></div>
+                            <div lang="ja"><label for="typeconversion">
+                                    <strong>型変換と解析</strong> — テキストを数値や日付など、適切なデータ型に変換すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="conditionals" id="conditionals" /></div>
+                            <div lang="en"><label for="conditionals">
+                                    <strong>Conditional Branching</strong> — Handling different values and deciding how
+                                    records should be processed.
+                                </label></div>
+                            <div lang="ja"><label for="conditionals">
+                                    <strong>条件分岐</strong> — 異なる値を判定し、レコードの処理方法を決定すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="functions" id="functions" /></div>
+                            <div lang="en"><label for="functions">
+                                    <strong>Functions and Reusable Logic</strong> — Separating parsing and
+                                    transformation operations into smaller pieces.
+                                </label></div>
+                            <div lang="ja"><label for="functions">
+                                    <strong>関数と再利用可能な処理</strong> — 解析や変換の処理を、再利用できる小さな単位に整理すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="streams" id="streams" /></div>
+                            <div lang="en"><label for="streams">
+                                    <strong>Streaming and Memory Management</strong> — Processing large files
+                                    incrementally instead of loading everything into memory.
+                                </label></div>
+                            <div lang="ja"><label for="streams">
+                                    <strong>ストリーミングとメモリ管理</strong> — ファイル全体をメモリに読み込まず、段階的に大容量ファイルを処理すること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="performance" id="performance" /></div>
+                            <div lang="en"><label for="performance">
+                                    <strong>Performance Considerations</strong> — Avoiding unnecessary work and resource
+                                    consumption when processing large amounts of information.
+                                </label></div>
+                            <div lang="ja"><label for="performance">
+                                    <strong>パフォーマンスへの配慮</strong> — 大量の情報を処理する際に、不要な処理やリソースの消費を避けること。
+                                </label></div>
+                        </div>
+                        <div>
+                            <div><input type="checkbox" name="errorhandling" id="errorhandling" /></div>
+                            <div lang="en"><label for="errorhandling">
+                                    <strong>Error Handling</strong> — Responding to missing files, malformed records,
+                                    and unexpected values.
+                                </label></div>
+                            <div lang="ja"><label for="errorhandling">
+                                    <strong>エラー処理</strong> — ファイルの欠落、不正な形式のレコード、予期しない値に対応すること。
+                                </label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="lessons">
+            <h2 lang="en">Next Lessons</h2>
+            <h2 lang="ja">次のレッスン</h2>
+            <div class="cards">
+                <div class="card foundational">
+                    <p lang="en" class="card-tag">Foundational</p>
+                    <p lang="ja" class="card-tag">基礎</p>
+                    <h3>
+                        <a href="/Foundational/datasources.html">
+                            <span lang="en">Data Sources</span>
+                            <span lang="ja">データソース</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Businesses store information in many different places, including files, databases, APIs, and
+                        shared drives. Understanding how programs access these data sources is an important step toward
+                        working with existing business information.
+                    </p>
+                    <p lang="ja">
+                        ビジネスの情報は、ファイルやデータベース、API、共有ドライブなど、
+                        さまざまな場所に保存されています。
+                        こうしたデータソースにプログラムからアクセスする方法を理解することは、
+                        既存のビジネス情報を扱ううえで重要な第一歩です。
+                    </p>
+                </div>
+                <div class="card bigpicture">
+                    <p lang="en" class="card-tag">Big Picture</p>
+                    <p lang="ja" class="card-tag">全体像</p>
+                    <h3>
+                        <a href="/BigPicture/pipelinesreports.html">
+                            <span lang="en">Pipelines and Reports</span>
+                            <span lang="ja">データパイプラインとレポート</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        The way an organization moves data from one location to another can often say a lot about what
+                        processes they have yet to improve, especially if labor is involved in the task. How many hours
+                        are involved in transferring data? How about cleaning and normalizing it? Does building the
+                        report or analyzing the data take unreasonably long?
+                    </p>
+                    <p lang="ja">
+                        組織がデータをどのように移動させているかを見ると、
+                        まだ改善できる業務プロセスが見えてくることがあります。
+                        特に、その作業に人手が必要な場合はなおさらです。
+                        データの転送には何時間かかっているでしょうか？
+                        データの整理や形式の統一にはどれくらいの時間が必要でしょうか？
+                        レポートの作成やデータ分析に、必要以上の時間がかかっていないでしょうか？
+                    </p>
+                </div>
+            </div>
+            <a href="/practical.html" class="practical">
+                <span lang="en">Back to Practical</span>
+                <span lang="ja">実践編に戻る</span>
+            </a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy;2026 - James Marion</p>
+    </footer>
+    <script>
+        function changeLanguage(langValue) {
+            document.documentElement.lang = langValue
+            const metaDescriptions = {
+                en: "Learn programming fundamentals through small programs that solve everyday problems.",
+                ja: "日常の問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
+            }
+
+            document
+                .querySelector('meta[name="description"]')
+                .setAttribute("content", metaDescriptions[langValue])
+            switch (langValue) {
+                case "ja":
+                    document.title = "依頼に応えるプログラミング - ファイルの解析と変換"
+                    break;
+                case "en":
+                default:
+                    document.title = "Programming For Asks - File Parsing and Transformations"
+                    break;
+            }
+        }
+
+        // Hook up the on change event to adjust things like page title and document language
+        const languageSelector = document.querySelector("#language-select")
+        languageSelector.addEventListener("change", (event) => {
+            changeLanguage(event.target.value)
+        })
+
+        // Set the current language based on the lang GET param upon page load
+        const urlParams = new URLSearchParams(window.location.search)
+        const requestedLanguage = urlParams.get("lang")
+        if (Array.from(languageSelector.options).some(option => option.value === requestedLanguage)) {
+            languageSelector.value = requestedLanguage
+        }
+        languageSelector.dispatchEvent(new Event("change"))
+
+        // Ensure all local links have the lang GET param set for internal page navigations
+        function getLocalizedUrl(url) {
+            const targetUrl = new URL(url, window.location.href)
+            targetUrl.searchParams.set("lang", languageSelector.value)
+            return targetUrl
+        }
+        document.querySelectorAll("a").forEach(link => {
+            if (link.hostname === window.location.hostname) {
+                link.addEventListener("click", () => {
+                    link.href = getLocalizedUrl(link.href)
+                })
+            }
+        })
+    </script>
+</body>
+
+</html>

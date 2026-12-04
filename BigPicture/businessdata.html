@@ -1,1 +1,283 @@
-todo... come back later
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn programming fundamentals through small programs that solve everyday problems.">
+    <title>Programming For Asks - Business Data</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/generallessonstyle.css">
+    <link rel="stylesheet" href="businessdata.css">
+    <link rel="stylesheet" href="/localizationstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <header>
+            <h1 lang="en">Programming For Asks</h1>
+            <h1 lang="ja">依頼に応えるプログラミング</h1>
+        </header>
+        <div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+            </select>
+            <label for="language-select">
+                <span lang="en" class="visually-hidden">Toggle language</span>
+                <span lang="ja" class="visually-hidden">言語切替</span>
+            </label>
+        </div>
+        <nav>
+            <input type="checkbox" name="nav-toggle" id="nav-toggle" />
+            <label for="nav-toggle" class="nav-toggle">
+                <span lang="en" class="visually-hidden">Toggle navigation</span>
+                <span lang="ja" class="visually-hidden">ナビゲーション切替</span>
+            </label>
+            <ul>
+                <li>
+                    <a href="/index.html">
+                        <div>
+                            <span lang="en">Home</span>
+                            <span lang="ja">ホーム</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/foundational.html">
+                        <div>
+                            <span lang="en">The Foundations</span>
+                            <span lang="ja">基礎編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/practical.html">
+                        <div>
+                            <span lang="en">In Practice</span>
+                            <span lang="ja">実践編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/bigpicture.html">
+                        <div>
+                            <span lang="en">The Big Picture</span>
+                            <span lang="ja">全体像</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                        <div>
+                            <span lang="en">About Me</span>
+                            <span lang="ja">自己紹介</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <section id="landing">
+            <h2 lang="en">Information in Everyday Business</h2>
+            <h2 lang="ja">日常業務における情報</h2>
+            <div class="content horizontal-flex">
+                <picture>
+                    <source media="(max-width: 1500px)" srcset="/Images/PaperworkPile-768w.webp" type="image/webp">
+                    <source srcset="/Images/PaperworkPile-1048w.webp" type="image/webp">
+                    <img lang="en" src="/Images/PaperworkPile.png"
+                        alt="A large pile of business documents containing spreadsheets, charts, records, and other raw data" />
+                    <img lang="ja" src="/Images/PaperworkPile.png" alt="スプレッドシート、グラフ、記録など、さまざまな生データが記載された大量の書類の山" />
+                </picture>
+                <div>
+                    <p lang="en">
+                        Businesses generate information throughout their everyday operations. Sales transactions,
+                        customer details, inventory changes, service requests, and employee activities all create
+                        records that help an organization keep track of its work. Even a relatively small business can
+                        accumulate a surprising amount of information over time. Different kinds of information serve
+                        different purposes. A store might need to know how much inventory it has available, while a
+                        service business might need to keep track of customer requests and completed work. Some
+                        information helps employees carry out their daily responsibilities, while other information
+                        helps managers understand how the business is operating. The important thing is that information
+                        should serve a purpose. Businesses need ways to maintain and access the information that matters
+                        to them, whether they're managing a handful of records or thousands of transactions.
+                        Understanding what information an organization depends on is an important step toward
+                        recognizing where programming can be useful.
+                    </p>
+                    <p lang="ja">
+                        ビジネスでは、日々の業務を通じてさまざまな情報が生み出されます。
+                        売上取引、顧客情報、在庫の変化、サービスの依頼、従業員の活動など、
+                        こうした情報はすべて、組織が業務の状況を把握するための記録となります。
+                        比較的小規模なビジネスであっても、時間が経つにつれて驚くほど多くの情報が蓄積されることがあります。
+                        情報の種類によって、その役割も異なります。
+                        小売店であれば在庫数を把握する必要があるかもしれませんし、
+                        サービス業であれば顧客からの依頼や対応状況を管理する必要があるかもしれません。
+                        従業員の日常業務を支える情報もあれば、経営者が事業の状況を理解するために役立つ情報もあります。
+                        大切なのは、それぞれの情報に明確な役割があることです。
+                        企業は、数件の記録から数千件の取引に至るまで、
+                        必要な情報を管理し、いつでも利用できるようにする方法を必要としています。
+                        組織がどのような情報を必要としているのかを理解することは、
+                        プログラミングがどのように役立つのかを考えるための重要な一歩です。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="coreidea">
+            <h2 lang="en">Making Information Useful</h2>
+            <h2 lang="ja">情報を役立てる</h2>
+            <div class="content horizontal-flex">
+                <picture>
+                    <source media="(max-width: 1500px)" srcset="/Images/PaperworkPileOrganized-768w.webp"
+                        type="image/webp">
+                    <source srcset="/Images/PaperworkPileOrganized-1048w.webp" type="image/webp">
+                    <img lang="en" src="/Images/PaperworkPileOrganized.png"
+                        alt="A grid of individual business documents displaying spreadsheets, charts, records, and other raw data" />
+                    <img lang="ja" src="/Images/PaperworkPileOrganized.png"
+                        alt="スプレッドシート、グラフ、記録など、さまざまな生データが表示されたビジネス書類の一覧" />
+                </picture>
+                <div>
+                    <p lang="en">
+                        Having information available is only part of the picture. Businesses also need to be able to use
+                        that information to answer questions and accomplish everyday tasks. Finding a particular
+                        customer record, comparing sales figures, or identifying products that are running low might
+                        sound simple, but these tasks can become time-consuming when they involve large numbers of
+                        records or multiple sources of information. This is where smaller programming projects can
+                        provide real value. A program doesn't have to manage an entire business or replace the software
+                        an organization already uses. It might simply search through a collection of records, calculate
+                        a few useful statistics, identify duplicate entries, or generate a summary that would otherwise
+                        take someone considerable time to prepare. The goal is to identify a specific need and build
+                        something that addresses it. By automating repetitive tasks and making information easier to
+                        work with, even a relatively small program can improve the way people handle their everyday
+                        responsibilities. Sometimes the most useful solution isn't a massive application, but a simple
+                        tool that does one job particularly well.
+                    </p>
+                    <p lang="ja">
+                        情報を利用できる状態にしておくことは、全体の一部にすぎません。
+                        ビジネスでは、その情報を使って疑問に答えたり、日常業務を進めたりする必要もあります。
+                        特定の顧客情報を探したり、売上数値を比較したり、
+                        在庫が少なくなっている商品を見つけたりする作業は、一見簡単そうに思えるかもしれません。
+                        しかし、大量の記録や複数の情報源を扱う場合、こうした作業には多くの時間がかかることがあります。
+                        ここで、小規模なプログラミングプロジェクトが大きな価値を発揮します。
+                        プログラムがビジネス全体を管理したり、組織ですでに使われているソフトウェアを
+                        置き換えたりする必要はありません。
+                        記録の中から特定の情報を検索したり、役立つ統計を計算したり、
+                        重複したデータを見つけたり、手作業では多くの時間がかかる集計結果を作成したりするだけでも十分です。
+                        大切なのは、具体的な必要性を見つけ、それを解決するものを作ることです。
+                        繰り返しの作業を自動化し、情報を扱いやすくすることで、
+                        小さなプログラムであっても、日常業務の進め方を改善できます。
+                        最も役立つ解決策は、必ずしも大規模なアプリケーションとは限りません。
+                        一つの仕事をとても上手にこなす、シンプルなツールである場合もあります。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="lessons">
+            <h2 lang="en">Next Lessons</h2>
+            <h2 lang="ja">次のレッスン</h2>
+            <div class="cards">
+                <div class="card practical">
+                    <p lang="en" class="card-tag">Practical</p>
+                    <p lang="ja" class="card-tag">実践</p>
+                    <h3>
+                        <a href="/Practical/dataentryforms.html">
+                            <span lang="en">Data Entry Forms</span>
+                            <span lang="ja">データ入力フォーム</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        This lesson is a practical look into various data types, validating user-provided information
+                        via validation and constraints, handling incomplete or invalid submissions, and converting that
+                        data into a useful output.
+                    </p>
+                    <p lang="ja">
+                        このレッスンでは、さまざまなデータ型について実践的に学びます。
+                        入力された情報を検証ルールや制約に基づいて確認し、不完全または無効な入力に対処する方法や、
+                        収集したデータを役立つ形に変換する方法を取り上げます。
+                    </p>
+                </div>
+                <div class="card foundational">
+                    <p lang="en" class="card-tag">Foundational</p>
+                    <p lang="ja" class="card-tag">基礎</p>
+                    <h3>
+                        <a href="/Foundational/datacollection.html">
+                            <span lang="en">Data Collection</span>
+                            <span lang="ja">データ収集</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Businesses rely on information to keep track of their daily operations, but collecting and
+                        recording that information can involve a surprising amount of repetitive manual work. This
+                        lesson explores how programs can help automate the process.
+                    </p>
+                    <p lang="ja">
+                        ビジネスでは、日々の業務を把握するために情報が欠かせません。
+                        しかし、その情報を収集・記録する作業には、
+                        驚くほど多くの反復的な手作業が伴うことがあります。
+                        このレッスンでは、プログラムを使ってそうした作業を自動化する方法を紹介します。
+                    </p>
+                </div>
+            </div>
+            <a href="/bigpicture.html" class="bigpicture">
+                <span lang="en">Back to Big Picture</span>
+                <span lang="ja">全体像に戻る</span>
+            </a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy;2026 - James Marion</p>
+    </footer>
+    <script>
+        function changeLanguage(langValue) {
+            document.documentElement.lang = langValue
+            const metaDescriptions = {
+                en: "Learn programming fundamentals through small programs that solve everyday problems.",
+                ja: "日常の問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
+            }
+
+            document
+                .querySelector('meta[name="description"]')
+                .setAttribute("content", metaDescriptions[langValue])
+            switch (langValue) {
+                case "ja":
+                    document.title = "依頼に応えるプログラミング - ビジネスデータ"
+                    break;
+                case "en":
+                default:
+                    document.title = "Programming For Asks - Business Data"
+                    break;
+            }
+        }
+
+        // Hook up the on change event to adjust things like page title and document language
+        const languageSelector = document.querySelector("#language-select")
+        languageSelector.addEventListener("change", (event) => {
+            changeLanguage(event.target.value)
+        })
+
+        // Set the current language based on the lang GET param upon page load
+        const urlParams = new URLSearchParams(window.location.search)
+        const requestedLanguage = urlParams.get("lang")
+        if (Array.from(languageSelector.options).some(option => option.value === requestedLanguage)) {
+            languageSelector.value = requestedLanguage
+        }
+        languageSelector.dispatchEvent(new Event("change"))
+
+        // Ensure all local links have the lang GET param set for internal page navigations
+        function getLocalizedUrl(url) {
+            const targetUrl = new URL(url, window.location.href)
+            targetUrl.searchParams.set("lang", languageSelector.value)
+            return targetUrl
+        }
+        document.querySelectorAll("a").forEach(link => {
+            if (link.hostname === window.location.hostname) {
+                link.addEventListener("click", () => {
+                    link.href = getLocalizedUrl(link.href)
+                })
+            }
+        })
+    </script>
+</body>
+
+</html>

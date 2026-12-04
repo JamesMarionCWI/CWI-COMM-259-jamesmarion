@@ -1,1 +1,286 @@
-todo... come back later
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn programming fundamentals through small programs that solve everyday problems.">
+    <title>Programming For Asks - Data Collection</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/generallessonstyle.css">
+    <link rel="stylesheet" href="datacollection.css">
+    <link rel="stylesheet" href="/localizationstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <header>
+            <h1 lang="en">Programming For Asks</h1>
+            <h1 lang="ja">依頼に応えるプログラミング</h1>
+        </header>
+        <div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+            </select>
+            <label for="language-select">
+                <span lang="en" class="visually-hidden">Toggle language</span>
+                <span lang="ja" class="visually-hidden">言語切替</span>
+            </label>
+        </div>
+        <nav>
+            <input type="checkbox" name="nav-toggle" id="nav-toggle" />
+            <label for="nav-toggle" class="nav-toggle">
+                <span lang="en" class="visually-hidden">Toggle navigation</span>
+                <span lang="ja" class="visually-hidden">ナビゲーション切替</span>
+            </label>
+            <ul>
+                <li>
+                    <a href="/index.html">
+                        <div>
+                            <span lang="en">Home</span>
+                            <span lang="ja">ホーム</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/foundational.html">
+                        <div>
+                            <span lang="en">The Foundations</span>
+                            <span lang="ja">基礎編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/practical.html">
+                        <div>
+                            <span lang="en">In Practice</span>
+                            <span lang="ja">実践編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/bigpicture.html">
+                        <div>
+                            <span lang="en">The Big Picture</span>
+                            <span lang="ja">全体像</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                        <div>
+                            <span lang="en">About Me</span>
+                            <span lang="ja">自己紹介</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <section id="landing">
+            <h2 lang="en">Data Collection</h2>
+            <h2 lang="ja">データ収集</h2>
+            <div class="content horizontal-flex">
+                <picture>
+                    <source media="(max-width: 1500px)" srcset="/Images/ClipboardIcon-480w.webp" type="image/webp">
+                    <source srcset="/Images/ClipboardIcon-887w.webp" type="image/webp">
+                    <img lang="en" src="/Images/ClipboardIcon.png"
+                        alt="A pen resting on a clipboard with handwritten information" />
+                    <img lang="ja" src="/Images/ClipboardIcon.png" alt="手書きの情報が記入されたクリップボードと、その上に置かれたペン" />
+                </picture>
+                <div>
+                    <p lang="en">
+                        Businesses depend on information to keep track of their daily operations. Sales, customer
+                        details, inventory changes, service requests, and employee activities all create information
+                        that may need to be recorded and maintained. However, collecting this information often involves
+                        repetitive manual work. An employee might have to record a customer's details, enter a new
+                        inventory item, or document a transaction every time one occurs. As the amount of information
+                        grows, keeping up with these tasks can become increasingly time-consuming.
+                    </p>
+                    <p lang="ja">
+                        ビジネスでは、日々の業務を管理するためにさまざまな情報が必要になります。
+                        売上、顧客情報、在庫の変化、サービスの依頼、従業員の活動など、
+                        記録して管理する必要のある情報は日常的に生み出されています。
+                        しかし、こうした情報の収集には、繰り返し手作業が必要になることも少なくありません。
+                        顧客情報の記録、新しい在庫商品の登録、取引内容の記録など、
+                        発生するたびに従業員が情報を入力しなければならない場合があります。
+                        扱う情報が増えるほど、こうした作業にかかる時間も増えていきます。
+                    </p>
+                    <p lang="en">
+                        Programming can help automate parts of this process by providing ways to capture information as
+                        it is created. Instead of relying entirely on someone to manually record every detail, a program
+                        can give users a structured way to enter information and handle the repetitive work of recording
+                        it. This makes data collection a natural starting point for many useful business applications.
+                    </p>
+                    <p lang="ja">
+                        プログラミングを活用すれば、情報が生み出されたときに記録する作業の一部を
+                        自動化できます。すべての情報を人が手作業で記録する代わりに、
+                        プログラムを通じて利用者が情報を入力し、その記録に伴う繰り返し作業を
+                        プログラムに任せることができます。
+                        そのため、データ収集は多くの実用的なビジネスアプリケーションを
+                        作るうえで自然な出発点となります。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="coreidea">
+            <h2 lang="en">Organizing Collected Data</h2>
+            <h2 lang="ja">収集した情報を整理する</h2>
+            <div class="content horizontal-flex">
+                <picture>
+                    <source media="(max-width: 1500px)" srcset="/Images/FormIcon-480w.webp" type="image/webp">
+                    <source srcset="/Images/FormIcon-887w.webp" type="image/webp">
+                    <img lang="en" src="/Images/FormIcon.png"
+                        alt="A digital data entry form with input fields, checkboxes, and a submit button" />
+                    <img lang="ja" src="/Images/FormIcon.png" alt="入力欄、チェックボックス、送信ボタンを備えたデータ入力フォーム" />
+                </picture>
+                <div>
+                    <p lang="en">
+                        Collecting information is only useful when the results can be understood and used later.
+                        Consider a business that needs to keep track of customer contact information. If every employee
+                        records names, phone numbers, and email addresses differently, the resulting information can
+                        quickly become difficult to organize. Some records might be incomplete, while others might use
+                        entirely different formats for the same information.
+                    </p>
+                    <p lang="ja">
+                        情報を収集しても、その結果を後から理解し、活用できなければ意味がありません。
+                        例えば、顧客の連絡先を管理する必要があるビジネスを考えてみましょう。
+                        従業員ごとに氏名、電話番号、メールアドレスの記録方法が異なっていると、
+                        集めた情報を整理することが次第に難しくなります。
+                        必要な情報が不足している記録もあれば、同じ情報なのに異なる形式で
+                        入力されている記録もあるかもしれません。
+                    </p>
+                    <p lang="en">
+                        A consistent approach to data entry helps prevent these problems. By deciding what information
+                        needs to be recorded and how it should be represented, we can make the resulting data easier to
+                        organize and work with. Programs can help enforce this consistency by providing specific fields
+                        for users to complete and handling the information in a predictable way. This is one of the
+                        reasons forms are so useful for collecting information. They give users a clear way to provide
+                        the information a business needs while helping ensure that each submission follows the same
+                        general structure.
+                    </p>
+                    <p lang="ja">
+                        データ入力の方法を統一することで、こうした問題を防ぎやすくなります。
+                        どの情報を記録する必要があるのか、また、それをどのような形式で
+                        表現するのかをあらかじめ決めておけば、収集したデータを整理し、
+                        扱いやすくすることができます。
+                        プログラムでは、利用者が入力するための項目を用意し、
+                        一貫した方法で情報を処理することで、この統一性を保つことができます。
+                        これが、情報収集にフォームが役立つ理由の一つです。
+                        フォームを使うことで、利用者は必要な情報を分かりやすい形で入力でき、
+                        それぞれの入力内容を共通の構造に沿って記録できるようになります。
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="lessons">
+            <h2 lang="en">Next Lessons</h2>
+            <h2 lang="ja">次のレッスン</h2>
+            <div class="cards">
+                <div class="card practical">
+                    <p lang="en" class="card-tag">Practical</p>
+                    <p lang="ja" class="card-tag">実践</p>
+                    <h3>
+                        <a href="/Practical/dataentryforms.html">
+                            <span lang="en">Data Entry Forms</span>
+                            <span lang="ja">データ入力フォーム</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        This lesson is a practical look into various data types, validating user-provided information
+                        via validation and constraints, handling incomplete or invalid submissions, and converting that
+                        data into a useful output.
+                    </p>
+                    <p lang="ja">
+                        このレッスンでは、さまざまなデータ型について実践的に学びます。
+                        入力された情報を検証ルールや制約に基づいて確認し、不完全または無効な入力に対処する方法や、
+                        収集したデータを役立つ形に変換する方法を取り上げます。
+                    </p>
+                </div>
+                <div class="card bigpicture">
+                    <p lang="en" class="card-tag">Big Picture</p>
+                    <p lang="ja" class="card-tag">全体像</p>
+                    <h3>
+                        <a href="/BigPicture/businessdata.html">
+                            <span lang="en">Business Data</span>
+                            <span lang="ja">ビジネスデータ</span>
+                        </a>
+                    </h3>
+                    <p lang="en">
+                        Businesses live and thrive on data. The more of it the business can make sense of, the smoother
+                        it can operate. What kind of data is useful for an organization? How can time be saved when
+                        this data is collected and analyzed?
+                    </p>
+                    <p lang="ja">
+                        ビジネスの成長と運営には、データが欠かせません。
+                        組織がデータを適切に理解し活用できるほど、業務も円滑に進められます。
+                        組織にとって役立つデータとは、どのようなものでしょうか？
+                        また、データの収集や分析にかかる時間を、どのように削減できるでしょうか？
+                    </p>
+                </div>
+            </div>
+            <a href="/foundational.html" class="foundational">
+                <span lang="en">Back to Foundations</span>
+                <span lang="ja">基礎編に戻る</span>
+            </a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy;2026 - James Marion</p>
+    </footer>
+    <script>
+        function changeLanguage(langValue) {
+            document.documentElement.lang = langValue
+            const metaDescriptions = {
+                en: "Learn programming fundamentals through small programs that solve everyday problems.",
+                ja: "日常の問題を小さなプログラムで解決するための、プログラミングの基礎を紹介します。"
+            }
+
+            document
+                .querySelector('meta[name="description"]')
+                .setAttribute("content", metaDescriptions[langValue])
+            switch (langValue) {
+                case "ja":
+                    document.title = "依頼に応えるプログラミング - データ収集"
+                    break;
+                case "en":
+                default:
+                    document.title = "Programming For Asks - Data Collection"
+                    break;
+            }
+        }
+
+        // Hook up the on change event to adjust things like page title and document language
+        const languageSelector = document.querySelector("#language-select")
+        languageSelector.addEventListener("change", (event) => {
+            changeLanguage(event.target.value)
+        })
+
+        // Set the current language based on the lang GET param upon page load
+        const urlParams = new URLSearchParams(window.location.search)
+        const requestedLanguage = urlParams.get("lang")
+        if (Array.from(languageSelector.options).some(option => option.value === requestedLanguage)) {
+            languageSelector.value = requestedLanguage
+        }
+        languageSelector.dispatchEvent(new Event("change"))
+
+        // Ensure all local links have the lang GET param set for internal page navigations
+        function getLocalizedUrl(url) {
+            const targetUrl = new URL(url, window.location.href)
+            targetUrl.searchParams.set("lang", languageSelector.value)
+            return targetUrl
+        }
+        document.querySelectorAll("a").forEach(link => {
+            if (link.hostname === window.location.hostname) {
+                link.addEventListener("click", () => {
+                    link.href = getLocalizedUrl(link.href)
+                })
+            }
+        })
+    </script>
+</body>
+
+</html>

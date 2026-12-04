@@ -3,51 +3,98 @@
 }
 
 #lessons h2 {
-    margin-bottom: 0;
+    margin-bottom: 0.5em;
 }
 
-#lessons h3 {
-    text-decoration: none;
+#lessons .cards a {
+    color: black;
 }
 
-#lessons {
+#lessons .cards {
     display: flex;
-    align-items: center;
-    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 0.5em;
 }
 
-#lessons .lesson {
+/* Ensure each card has a standardized sizing and style */
+#lessons .card {
     padding: 1em;
     padding-top: 1rem;
     margin: 0.5em;
-    width: 50%;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    width: 15em;
     height: 100%;
     border-radius: 1rem;
     border: 1px solid black;
     color: #000000;
 }
 
-#lessons .lesson:hover {
+#lessons .card:hover {
     border: 1px solid white;
 }
 
-#lessons .lesson h3,
-#lessons .lesson p {
+#lessons .card .card-tag {
+    text-align: right;
+    font-size: 0.75em;
     margin: 0;
+    color: #404040;
 }
 
-#lessons .lesson h3,
-#lessons .lesson p {
-    margin-bottom: 1rem;
+#lessons .card p,
+#lessons .card h3 {
+    margin: 0;
+    text-indent: 0;
 }
 
-#lessons .lesson>div {
-    text-align: center;
+#lessons .card h3 {
+    margin-bottom: 0.5rem;
+}
+
+#lessons .card.foundational {
+    order: 0;
+}
+
+#lessons .card.practical {
+    order: -1;
+}
+
+#lessons .card.bigpicture {
+    order: 1;
+}
+
+#lessons > a {
     display: block;
+    text-decoration: none;
+    padding: 1em;
+    font-weight: bold;
+    color: black;
+    border: 1px solid black;
+    border-radius: 1rem;
+    width: fit-content;
+    margin: 0em auto;
+}
+
+#lessons > a:hover {
+    border-color: white;
 }
 
 @media screen and (max-width: 700px) {
-    #lessons .lesson {
-        width: 85%;
+    #lessons .cards {
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    #lessons .card.foundational {
+        order: -1;
+    }
+
+    #lessons .card.practical {
+        order: 0;
+    }
+
+    #lessons .card.bigpicture {
+        order: 1;
     }
 }

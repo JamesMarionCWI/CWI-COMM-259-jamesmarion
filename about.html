@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About James Marion the hobbyist developer-turned-student who loves programming.">
+    <meta name="description" content="About James Marion, a hobbyist developer turned student who loves programming.">
     <title>Programming For Asks - About James Marion</title>
 
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/localizationstyle.css">
     <style>
         img {
             max-width: 100%;
@@ -16,29 +17,141 @@
 <body>
     <div class="header">
         <header>
-            <h1>Programming For Asks</h1>
+            <h1 lang="en">Programming For Asks</h1>
+            <h1 lang="ja">依頼に応えるプログラミング</h1>
         </header>
+        <div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+            </select>
+            <label for="language-select">
+                <span lang="en" class="visually-hidden">Toggle language</span>
+                <span lang="ja" class="visually-hidden">言語切替</span>
+            </label>
+        </div>
         <nav>
             <input type="checkbox" name="nav-toggle" id="nav-toggle" />
-            <label for="nav-toggle" class="nav-toggle"><span class="visually-hidden">Toggle navigation</span></label>
+            <label for="nav-toggle" class="nav-toggle">
+                <span lang="en" class="visually-hidden">Toggle navigation</span>
+                <span lang="ja" class="visually-hidden">ナビゲーション切替</span>
+            </label>
             <ul>
-                <li><a href="/index.html"><div>Home</div></a></li>
-                <li><a href="/foundational.html"><div>The Foundations</div></a></li>
-                <li><a href="/practical.html"><div>In Practice</div></a></li>
-                <li><a href="/bigpicture.html"><div>The Big Picture</div></a></li>
-                <li><a href="/about.html"><div>About Me</div></a></li>
+                <li>
+                    <a href="/index.html">
+                        <div>
+                            <span lang="en">Home</span>
+                            <span lang="ja">ホーム</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/foundational.html">
+                        <div>
+                            <span lang="en">The Foundations</span>
+                            <span lang="ja">基礎編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/practical.html">
+                        <div>
+                            <span lang="en">In Practice</span>
+                            <span lang="ja">実践編</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/bigpicture.html">
+                        <div>
+                            <span lang="en">The Big Picture</span>
+                            <span lang="ja">全体像</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                        <div>
+                            <span lang="en">About Me</span>
+                            <span lang="ja">自己紹介</span>
+                        </div>
+                    </a>
+                </li>
             </ul>
         </nav>
     </div>
     <main>
         <section id="landing">
-            <h2>About Me</h2>
-            <p>I have been a hobbyist software developer for over 15 years. The majority of my work professionally has involved scripting and making simple programs that have made all of my coworkers' lives 10x easier. Now, I am a college student taking various courses on the subject to round out anything I may have missed during my self studies.</p>
-            <img src="https://placecats.com/neo/450/450" alt="Just a cute cat pic because this is the Internet" />
+            <h2 lang="en">About Me</h2>
+            <h2 lang="ja">自己紹介</h2>
+
+            <div class="content">
+                <p lang="en">
+                    I have been a hobbyist software developer for over 15 years. Most of my professional work has involved scripting and making simple programs that have made all of my coworkers' lives 10x easier. Now, I am a college student taking various courses on the subject to round out anything I may have missed through self-study.
+                </p>
+                <p lang="ja">
+                    趣味でソフトウェア開発を始めてから、15年以上になります。
+                    これまでの仕事では、主にスクリプトを書いたり、同僚みんなの仕事を10倍楽にするような
+                    シンプルなプログラムを作ったりしてきました。
+                    現在は大学生として、独学では学びきれなかった部分を補うため、
+                    プログラミングに関するさまざまな授業を受講しています。
+                </p>
+                <img src="https://placecats.com/neo/450/450" alt="Just a cute cat pic because this is the Internet" />
+            </div>
         </section>
     </main>
     <footer>
         <p>&copy;2026 - James Marion</p>
     </footer>
+    <script>
+        function changeLanguage(langValue) {
+            document.documentElement.lang = langValue
+            const metaDescriptions = {
+                en: "About James Marion, a hobbyist developer turned student who loves programming.",
+                ja: "趣味でソフトウェア開発を続けてきた、プログラミング好きの大学生ジェームズ・マリオンの自己紹介です。"
+            }
+
+            document
+                .querySelector('meta[name="description"]')
+                .setAttribute("content", metaDescriptions[langValue])
+            switch (langValue) {
+                case "ja":
+                    document.title = "依頼に応えるプログラミング - ジェームズ・マリオンの自己紹介"
+                    break;
+                case "en":
+                default:
+                    document.title = "Programming For Asks - About James Marion"
+                    break;
+            }
+        }
+
+        // Hook up the on change event to adjust things like page title and document language
+        const languageSelector = document.querySelector("#language-select")
+        languageSelector.addEventListener("change", (event) => {
+            changeLanguage(event.target.value)
+        })
+
+        // Set the current language based on the lang GET param upon page load
+        const urlParams = new URLSearchParams(window.location.search)
+        const requestedLanguage = urlParams.get("lang")
+        if (Array.from(languageSelector.options).some(option => option.value === requestedLanguage)) {
+            languageSelector.value = requestedLanguage
+        }
+        languageSelector.dispatchEvent(new Event("change"))
+
+        // Ensure all local links have the lang GET param set for internal page navigations
+        function getLocalizedUrl(url) {
+            const targetUrl = new URL(url, window.location.href)
+            targetUrl.searchParams.set("lang", languageSelector.value)
+            return targetUrl
+        }
+        document.querySelectorAll("a").forEach(link => {
+            if (link.hostname === window.location.hostname) {
+                link.addEventListener("click", () => {
+                    link.href = getLocalizedUrl(link.href)
+                })
+            }
+        })
+    </script>
 </body>
 </html>
